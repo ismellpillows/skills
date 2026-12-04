@@ -1,0 +1,103 @@
+{
+ "text_sha": "000045343e2f816f",
+ "world_sha": "ba0ed29acb73af42",
+ "events": [
+  {
+   "e": "adopt chrollo !gfUp",
+   "at": 3,
+   "w": "free",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "make chrollo !gfUp",
+   "at": 8,
+   "w": "let",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "notice hisoka decoyIsChrollo inferred",
+   "at": 54,
+   "w": "sure",
+   "phase": "main",
+   "src": "text"
+  }
+ ],
+ "claims": [
+  {
+   "c": "true !gfUp",
+   "at": 11,
+   "w": "go"
+  },
+  {
+   "c": "true copiesStand",
+   "at": 15,
+   "w": "kept"
+  },
+  {
+   "c": "true sealsHold",
+   "at": 23,
+   "w": "held"
+  },
+  {
+   "c": "falseBelief hisoka gfUp",
+   "at": 29,
+   "w": "believed"
+  },
+  {
+   "c": "falseBelief hisoka decoyIsChrollo",
+   "at": 54,
+   "w": "sure"
+  }
+ ],
+ "judge": [
+  {
+   "at": 3,
+   "kind": "goal",
+   "lit": "!gfUp",
+   "w": "free"
+  },
+  {
+   "at": 33,
+   "kind": "content",
+   "lit": "gfUp",
+   "w": "up"
+  },
+  {
+   "at": 39,
+   "kind": "external",
+   "e": "order chrollo decoy",
+   "w": "came"
+  },
+  {
+   "at": 57,
+   "kind": "content",
+   "lit": "decoyIsChrollo",
+   "w": "Chrollo"
+  },
+  {
+   "at": 60,
+   "kind": "external",
+   "e": "strike hisoka decoy 3",
+   "w": "struck"
+  }
+ ],
+ "nen": [
+  "openBook chrollo sunMoon",
+  "bookmark chrollo sunMoon",
+  "closeBook chrollo",
+  "use chrollo sunMoon c1 right",
+  "use chrollo sunMoon c3 right",
+  "use chrollo sunMoon c4 right",
+  "openBook chrollo convertHands",
+  "bookmark chrollo convertHands",
+  "closeBook chrollo",
+  "use chrollo convertHands c1 right",
+  "openBook chrollo blackVoice",
+  "use chrollo blackVoice c1 left",
+  "order chrollo c1",
+  "move chrollo ring",
+  "notice hisoka is(c1,chrollo) inferred"
+ ]
+}

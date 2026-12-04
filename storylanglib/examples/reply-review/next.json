@@ -1,0 +1,9 @@
+{
+  "messages": [
+    {
+      "id": "owner-2",
+      "role": "user",
+      "text": "Let's choose availability-only sharing. Remind me what invited staff and external guests will see."
+    }
+  ]
+}

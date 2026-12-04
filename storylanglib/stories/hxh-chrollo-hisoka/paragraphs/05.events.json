@@ -1,0 +1,117 @@
+{
+ "text_sha": "afc7a851365a5da7",
+ "world_sha": "ba0ed29acb73af42",
+ "events": [
+  {
+   "e": "adopt chrollo gfUp",
+   "at": 21,
+   "w": "made",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "make chrollo gfUp",
+   "at": 21,
+   "w": "made",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "adopt chrollo hisokaBroken",
+   "at": 26,
+   "w": "stamped",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "adopt hisoka at(hisoka,stands)",
+   "at": 42,
+   "w": "meet",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "move hisoka stands",
+   "at": 36,
+   "w": "went",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "notice hisoka gfUp inferred",
+   "at": 53,
+   "w": "told",
+   "phase": "main",
+   "src": "text"
+  }
+ ],
+ "claims": [
+  {
+   "c": "true copiesAttack",
+   "at": 2,
+   "w": "came"
+  },
+  {
+   "c": "true copiesPuppets",
+   "at": 10,
+   "w": "blink"
+  },
+  {
+   "c": "true copiesStand",
+   "at": 50,
+   "w": "stood"
+  },
+  {
+   "c": "knows hisoka gfUp",
+   "at": 53,
+   "w": "told"
+  }
+ ],
+ "judge": [
+  {
+   "at": 26,
+   "kind": "external",
+   "e": "use chrollo orderStamp c2 left",
+   "w": "stamped"
+  },
+  {
+   "at": 32,
+   "kind": "goal",
+   "lit": "hisokaBroken",
+   "w": "break"
+  },
+  {
+   "at": 42,
+   "kind": "goal",
+   "lit": "at(hisoka,stands)",
+   "w": "meet"
+  },
+  {
+   "at": 60,
+   "kind": "content",
+   "lit": "gfUp",
+   "w": "up"
+  }
+ ],
+ "nen": [
+  "openBook chrollo galleryFake",
+  "bookmark chrollo galleryFake",
+  "closeBook chrollo",
+  "use chrollo galleryFake c1 both",
+  "use chrollo galleryFake c2 both",
+  "use chrollo galleryFake c3 both",
+  "use chrollo galleryFake c4 both",
+  "openBook chrollo sunMoon",
+  "use chrollo sunMoon c1 left",
+  "use chrollo sunMoon c2 left",
+  "use chrollo sunMoon c3 left",
+  "use chrollo sunMoon c4 left",
+  "openBook chrollo orderStamp",
+  "use chrollo orderStamp c2 left",
+  "use chrollo orderStamp c3 left",
+  "move hisoka stands",
+  "order chrollo c2",
+  "order chrollo c3",
+  "notice hisoka active(chrollo,galleryFake) inferred"
+ ]
+}

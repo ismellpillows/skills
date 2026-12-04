@@ -1,0 +1,113 @@
+{
+ "text_sha": "4c1ae3e3f499e205",
+ "world_sha": "ba0ed29acb73af42",
+ "events": [
+  {
+   "e": "notice hisoka !decoyIsChrollo seen",
+   "at": 2,
+   "w": "gave",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "notice hisoka !needsBoth inferred",
+   "at": 33,
+   "w": "understood",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "adopt chrollo hisokaMaimed",
+   "at": 67,
+   "w": "set",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "make chrollo hisokaMaimed",
+   "at": 76,
+   "w": "took",
+   "phase": "main",
+   "src": "text"
+  }
+ ],
+ "claims": [
+  {
+   "c": "thinks hisoka !decoyIsChrollo",
+   "at": 2,
+   "w": "gave"
+  },
+  {
+   "c": "true !decoyIsChrollo",
+   "at": 10,
+   "w": "a"
+  },
+  {
+   "c": "true decoyBlown",
+   "at": 26,
+   "w": "blew"
+  },
+  {
+   "c": "knows hisoka !needsBoth",
+   "at": 33,
+   "w": "understood"
+  },
+  {
+   "c": "true sealsOneHand",
+   "at": 40,
+   "w": "set"
+  },
+  {
+   "c": "true !needsBoth",
+   "at": 51,
+   "w": "needed"
+  },
+  {
+   "c": "true hisokaMaimed",
+   "at": 76,
+   "w": "took"
+  }
+ ],
+ "judge": [
+  {
+   "at": 12,
+   "kind": "external",
+   "e": "use chrollo convertHands decoy right",
+   "w": "wearing"
+  },
+  {
+   "at": 16,
+   "kind": "external",
+   "e": "use chrollo sunMoon decoy right",
+   "w": "sealed"
+  },
+  {
+   "at": 61,
+   "kind": "external",
+   "e": "charge chrollo",
+   "w": "packed"
+  },
+  {
+   "at": 67,
+   "kind": "external",
+   "e": "order chrollo",
+   "w": "set"
+  }
+ ],
+ "nen": [
+  "strike hisoka c1 3",
+  "detonate c1 c1",
+  "notice hisoka !is(c1,chrollo) inferred",
+  "notice hisoka !needsBothHands(sunMoon) inferred",
+  "move chrollo stands",
+  "use chrollo blackVoice c3 left",
+  "bookmark chrollo blackVoice",
+  "openBook chrollo sunMoon",
+  "use chrollo sunMoon c2 left",
+  "charge chrollo c2",
+  "order chrollo c3",
+  "move chrollo ring",
+  "detonate c2 c3",
+  "lose hisoka left"
+ ]
+}
