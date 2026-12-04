@@ -10,7 +10,7 @@ Paste this into a new chat and replace the last sentence with your task.
 >
 > My task is …
 
-For a continuation, add the earlier chat or checkpoint and say where you want to pick up. The agent should recover the original instructions and current state. A personal preference from another project carries over when it is part of your working process; that project's specific design decisions belong with that project.
+For a continuation, add the earlier chat or checkpoint and say where you want to pick up. The agent should recover the original instructions and current state. Carry your working preferences between projects and keep each project's specific design decisions with its records.
 
 Say **“deep checks on for this handoff”** when a mistake about scope, an approval, or an unresolved choice would be expensive. Say **“deep checks on for this chat”** for an extended decision round. **“Deep checks off”** returns to normal. Give the agent the task in either mode. It handles the setup for the checked path.
 
@@ -19,10 +19,12 @@ Say **“deep checks on for this handoff”** when a mistake about scope, an app
 | Use | Observed extra time | Observed extra tokens |
 | --- | ---: | ---: |
 | Normal guide, first read on a simple task | Median **2.8 seconds** across 5 matched pairs, range 2.1–5.8 s | Median **12.9k** total, range 12.9k–24.3k. The median differences were 1.7k uncached input, 11.1k cached input, and 57 output tokens. |
-| Deep checker, one short successful historical intake | **1.1 minutes**, 2 model calls | **92k** total, comprising 47k uncached input, 42k cached input, and 2.9k output. |
+| Deep checker, one privacy decision in the v1 Windows package | **1.7 minutes**, 4 model calls | **162k** total, comprising 79.4k uncached input, 78.6k cached input, and 4.2k output. It repaired a draft that had selected a setting the owner wanted to choose. |
 | Deep checker, one successful multi-source comparison | **24.6 minutes**, 9 model calls | **2.16M** total, comprising 527k uncached input, 1.56M cached input, and 69k output. The agent's initial research and drafting took a separate 7.4 minutes. |
 
-The normal-mode comparison used fresh, isolated Sol high chats at the default service tier. Each pair got the same arithmetic, workspace and tools; one chat was asked to read the guide. All ten answers were correct. The guide itself is approximately 1,424 tokens using the public `o200k_base` encoding. Opening a file adds a tool round trip and can replay earlier context. Subsequent turns can use the guide already in context. Fetch time, chat length, caching and the task's own research will change your numbers.
+The normal-mode comparison used fresh, isolated Sol high chats at the default service tier. Each pair got the same arithmetic, workspace and tools. One chat in each pair was asked to read the guide. All ten answers were correct. The guide itself is approximately 1,424 tokens using the public `o200k_base` encoding. Opening a file adds a tool round trip and can replay earlier context. Subsequent turns can use the guide already in context. Fetch time, chat length, caching and the task's own research will change your numbers.
+
+The next invocation of the v1 package resumed the privacy decision after the owner chose a setting. Drafting and checking that follow-up used three calls, 75 seconds and 122k tokens in the same test.
 
 Across **nine completed** original-history replays on a preceding checker build, the median was **11 checker calls, 24.6 minutes, and 3.63M model-counted tokens**. The observed ranges were 2–26 calls, 1.1–68.3 minutes, and 92k–16.58M tokens. Five replies were released and four were held. A tenth run ended at an account usage limit and was excluded from the timing sample. Including extra task-agent time after a hold brought the upper end to 70.6 minutes. These deliberately difficult cases describe what a long decision round can cost.
 
