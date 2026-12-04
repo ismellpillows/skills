@@ -10,7 +10,7 @@
     "id": "why-the-set-narrowed",
     "trigger": "The owner asks why a search or comparison ended up with a small set, which condition rules things out, or how the agent narrowed the field.",
     "duties": [
-      {"id":"binding-condition","requirement":"Answer the causal question directly. Identify the requirement that does most to narrow the set if the evidence supports one. Distinguish it from requirements that eliminate whole categories and those readily met by the surviving category. Ground the distinction with an actual near miss or a one-condition comparison. When the relative effects are unknown, state what is established and what evidence would distinguish them."}
+      {"id":"binding-condition","requirement":"Identify which requirement most narrows the set when the evidence supports it. Distinguish category exclusions, product-level failures and undocumented properties. Ground the difference with actual candidates or a one-condition comparison. If discovery is in scope and unexpectedly few survive, look for a counterexample by a genuinely different route. Checking more specifications for already-known candidates cannot establish how thoroughly the market or design space was searched. Give the result and its limits. When the owner supplied a fixed set to compare, stay within that set."}
     ]
   },
   {

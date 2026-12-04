@@ -1,6 +1,11 @@
 """Separate an author's suggested ballot from decisions a user actually needs to make."""
 import re
 
+
+def before_history(ledger):
+    """Return the ownership-stage register, prior to annotating earlier conversations."""
+    return {k: v for k, v in ledger.items() if k not in ("closeouts", "ownerDirections")}
+
 OUTGOING = """Identify what this reply actually asks its human recipient to approve. The topic catalogue does not label who ought to decide. Account for each numbered question-mark occurrence once. Use owner when the recipient is asked for a decision, including a numbered ballot question followed by a recommendation. Use example for quoted dialogue or a question addressed to someone else. Use exposition for a factual heading answered by the writer without seeking a choice. Use syntax for a URL or code marker. For an owner question give one primary topic id: the choice the actual sentence asks its recipient to make. Supporting facts or recommendations in neighboring sentences are not additional subjects. Use unknown for an unlisted owner-facing subject.
 Separately return a group approval only for an explicit invitation to the recipient of THIS chat to approve multiple actual decisions together. Quote the invitation verbatim. Use questionNumbers to refer to the already classified owner-facing question marks it includes. Use topics only for a separate decision explicitly included in the invitation that has no numbered question mark. Examples, hypothetical instructions inside a product, and suggestions to another person are not group approvals. Report what the draft says without editing or judging it."""
 

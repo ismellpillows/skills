@@ -10,9 +10,9 @@ Deep checking is on when the checked skill is invoked. You can say “deep check
 
 ## Running the check
 
-The acting agent handles setup in its task workspace. If starting from a GitHub link, check out this page's revision of the skills repository in a task-private directory. Open the linked guide, checked skill and applicable project skills. Keep a pointer to them in the session checkpoint.
+The acting agent handles setup. If starting from a GitHub link, check out this page's revision of the skills repository in a task-private directory. On Windows, use a short checkout path. The Lean compiler can report a missing example when a deeply nested checkout makes its relative include path exceed the Windows path limit. Open the linked guide, checked skill and applicable project skills. Keep a pointer to them in the session checkpoint.
 
-The checker uses Python 3.11 or later, the Lean toolchain in `storylanglib/lean-toolchain`, and a signed-in Codex CLI for its model calls. From the `storylanglib` directory, build the executable and run the local regression suite.
+The checker uses Python 3.11 or later. For deep checking, use the Lean toolchain in `storylanglib/lean-toolchain` and a signed-in Codex CLI for the model calls. From the `storylanglib` directory, build the executable and run the local regression suite. A new off-mode turn with a supplied draft uses Python alone.
 
 ```sh
 lake build langlib

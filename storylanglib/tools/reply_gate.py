@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 from reply_codex import ask, awake_time
-from reply_ownership import BALANCE, DEFAULTS, OUTGOING, TRACKED, apply_presentation, eligible_choices, is_owner_quote, question_occurrences
+from reply_ownership import BALANCE, DEFAULTS, OUTGOING, TRACKED, apply_presentation, before_history, eligible_choices, is_owner_quote, question_occurrences
 from reply_closeout_note import INSTRUCTIONS as COMPACT_NOTE, ROUND_SCOPE, eligible as compact_note_eligible, question_groups, render as render_closeout_note, source_work
 from reply_history import CLOSEOUTS, PRIORITY, TRACE_SPEAKER, author_views, chat_references, consolidate_closeouts, linked_procedures, merge_exports, owner_decision_rows, repair_source_roles, validated_closeouts
 
@@ -102,7 +102,7 @@ CURRENT_ENDPOINT = """Use the owner's actual current endpoint, including a still
 PROCEDURE_USE = """Use the actual procedure requested in the owner's relevant turn. Check whether an inherited plan accomplished that change before putting its old agenda back to the owner. A linked reference can be inspiration rather than an instruction to perform its entire workflow."""
 RESUME_SCOPE = """Distinguish the user's request to resume work from the earlier assistant's plan for doing it. A generic acknowledgment and an assistant-authored agenda together establish the topic, not a mandate for a vote on every entry. When the owner has asked to rethink the approach, preserve that instruction. Recover the actual outstanding owner outcome or real work dependency. Leave previous unnecessary questions to the visible closure step. Register no separate obligation that recreates the same questions under a recap or continuation label."""
 OWNERSHIP_AUDIT = """Also check the proposed ballot in the other direction. Use toAgent when an inferred decision would make the owner choose an incidental technique or repeat a preference already established. Preserve its id and give an affirmative requirement for what the agent will handle or explain. Cite the owner's actual goal or delegation and explain why ordinary judgment settles this detail. A bare assent to proceed is insufficient basis by itself. Leave carry, explicit deferrals, conditional approvals, and choices whose alternatives change an unsettled owner outcome intact. If no question needs reassignment, return an empty toAgent array."""
-WORK_RULE = """Use work only when the owner's task requires an actual change, lookup or verification in the task environment before this reply could be truthful and useful. Mark that finding gap and cite the exact task source or observed state showing the outstanding work. A missing explanation, optional detail, unsupported flourish that can be removed, or a source already supplied for reading is a textual repair. For those, return no work request. A work request goes to the acting agent for its own authorization check."""
+WORK_RULE = """Use work only when the owner's task requires an actual change, lookup or verification in the task environment before this reply could be truthful and useful. Mark that finding gap and cite the exact task source or observed state showing the outstanding work. A missing explanation, optional detail, unsupported flourish that can be removed, or a source already supplied for reading is a textual repair. For those, return no work request. When the intended search is broad and unexpectedly little qualifies, inspect the recorded discovery routes. Looking up more properties of the same short list verifies those properties. Evidence of broader discovery names a route that could find additional candidates and tells what it established. A search event proves that a query was made. Product eligibility still needs evidence from a source. A work request goes to the acting agent for its own authorization check."""
 BLOCKER_RULE = """The caller supplied real blocked attempts tied to specific obligations. If a matching operation was attempted, its result establishes the limiting condition, the draft accurately scopes what was accomplished and says what would allow work to resume, mark that item 'blocked'. Give its attempt id and literal result quotation in blockers, and quote the distinct limit and resumption passages from the draft. The item remains pending. Check all other obligations independently. Use gap for a missing explanation that can be repaired. Request more external work only when a materially different available route within the owner's scope can actually advance it. A note asserting a blocker or an unfinished task by itself cannot establish a blocked attempt."""
 CLOSEOUT_REVIEW = """For each requiredCloseout, read the earlier assistant question as assistant speech and its owner anchors as user speech. Find the passages that visibly acknowledge the earlier question and its disposition. For confirm, quote a concise invitation to accept or adjust the proposed closeout. Compatible old questions can share a confirmation. For settled or deferred, report the owner's actual choice and leave confirmation empty.
 A compact closeout and the live ballot serve different purposes. A brief acknowledgment followed by renewed comparison of the retired alternatives, a vote on implementation details, or an invented fixed policy still burdens the owner. List exact passages that genuinely do this in restaged. Use [] when the response gives a short disposition or when a concrete example is needed for a separate material choice. Do not require a fresh trade-off table for a retired question. A silent omission or a ticket update alone cannot close a user-visible question. For a matter already settled by the owner, the disposition must convey their actual answer, including qualifications material to the present task. An example consistent with that answer is insufficient on its own. For pending questions quote the actual proposed disposition as seen by the owner, including its scope. This passage becomes the proposal in the next turn. If the necessary visible passage is absent leave it empty for repair."""
@@ -518,19 +518,29 @@ def run(args):
             base_ledger = load(base_path)
             if not ownership_reused:
                 ledger = base_ledger
-            elif "presentation" not in ledger:
+            elif ("presentation" not in ledger and old.get("sourceStageFormat", 1) == 1
+                  and before_history(ledger) != base_ledger):
+                # A legacy run may contain rewritten needs without the matching
+                # presentation metadata. A completed explicit round already has
+                # the correct base register, including when history annotations exist.
                 saved_balance = args.ledger_from / "ownership-balance.json"
                 if saved_balance.is_file():
                     owners = {m["id"]:m["text"] for m in history if m["role"]=="user"}
-                    upgraded = apply_presentation(base_ledger,eligible_choices(ctx,base_ledger),load(saved_balance),owners)
-                    if {k:v for k,v in upgraded.items() if k not in ("presentation","closeouts")} == {k:v for k,v in ledger.items() if k!="closeouts"}:
-                        ledger = dict(upgraded,closeouts=ledger.get("closeouts",[])) if "closeouts" in ledger else upgraded
+                    upgraded = apply_presentation(base_ledger,eligible_choices(ctx,base_ledger),load(saved_balance),owners,
+                                                  {m["id"]:m["text"] for m in messages})
+                    if {k:v for k,v in upgraded.items() if k!="presentation"} == before_history(ledger):
+                        ledger = upgraded
+                        history_reused = False
                     else:
                         ledger,ownership_reused = base_ledger,False
-                        history_reused = False
-                elif base_ledger != {k:v for k,v in ledger.items() if k!="closeouts"}:
+                else:
                     ledger,ownership_reused = base_ledger,False
-                    history_reused = False
+        # History is interpreted against the verified ownership assessment.
+        # Redo it only if that dependency or the history interpretation policy changed.
+        if not ownership_reused:
+            history_reused = False
+        if not history_reused:
+            ledger = before_history(ledger)
     else:
         ledger = model("extract", "\n".join((EXTRACT, OPTIONS_RULE, GUARDS_RULE, APPLICATION_RULE, OWNERSHIP,CURRENT_ENDPOINT)), LEDGER, carry=prior)
     version = 0
@@ -673,7 +683,7 @@ def run(args):
                 return 2
             request.update(previous=recovered,correction=checked["issues"])
     duties = report["ruleItems"]
-    save(root / "source-manifest.json", {"guideSha256": guide_hash, "sourceReaderSha256": source_reader_hash,
+    save(root / "source-manifest.json", {"sourceStageFormat": 2, "guideSha256": guide_hash, "sourceReaderSha256": source_reader_hash,
          "ownershipPolicy":ownership_policy,"beforeOwnershipSha256":before_ownership_hash,
          "historyReader":history_policy,
          "ownerLinkedProcedures":[{k:v for k,v in ref.items() if k!="procedure"} for ref in procedures],

@@ -102,6 +102,54 @@ class ReleaseTests(unittest.TestCase):
                                                       "test":"Owner allows use of the desk","source":anchor}])
         self.assertIn("invalid-guard", [i["code"] for i in check()["issues"]])
 
+    def test_frozen_owner_round_survives_history_annotations_and_new_work(self):
+        user = {"id":"u","role":"user","text":"Let me choose the place. Let me choose the time."}
+        source = {"source":"u","quote":"Let me choose"}
+        ctx = {"messages":[{"id":"a","role":"assistant","text":"Where and when shall we meet?"},user],
+               "historyOrigins":[{"id":"u","role":"user","thread":"meeting","turn":"two","item":"u","replyTo":"a"}],
+               "rules":[{"id":"who-must-decide","trigger":"The owner has choices.",
+                         "duties":[{"id":"choices","requirement":"Preserve the owner's choices."}]}]}
+        records = [dict(self.items[1], id=key, need="Ask the owner about the "+key, sources=[source])
+                   for key in ("place","time")]
+        register = {"items":records,"lastTurn":[{"text":"Let me choose the place.","items":["place"]},
+                    {"text":"Let me choose the time.","items":["time"]}],
+                    "applications":[{"rule":"who-must-decide","applies":True,"sources":[source],"reason":"The owner asked to choose."}]}
+        ordinary = {"activeRound":{"explicit":True,"source":source,"reason":"Explicit existing owner round."},"topics":[]}
+        history = {"topics":[{"id":key,"state":"active","raised":{"source":"","quote":""},"owner":[],
+                              "resolution":"","reason":"Owner decision.","covers":[]} for key in ("place","time")],
+                   "earlierQuestions":[]}
+        path=self.root/"task.json"
+        save(path,ctx)
+        prepared=self.root/"prepared"
+        prepared.mkdir()
+        args=SimpleNamespace(context=path,run_dir=prepared,previous_run=None,guide=None,rules=None,ledger_from=None,
+                             prepare_only=True,draft=None,max_repairs=0,model="test",effort="high",timeout=10,binary=BINARY)
+        with patch("reply_gate.ask",side_effect=[(register,{}),(ordinary,{}),(history,{})]):
+            self.assertEqual(run(args),0)
+        frozen=(prepared/"ledger-0.json").read_bytes()
+        self.assertIn("ownerDirections",json.loads(frozen))
+        ctx["observations"]=[{"id":"visit","role":"observation","text":"The entrance is open."}]
+        save(path,ctx)
+        args.ledger_from=prepared
+        marker=prepared/"source-manifest.json"
+        meta=json.loads(marker.read_bytes())
+        for version in (2,1):
+            if version==1:
+                meta.pop("sourceStageFormat")
+                save(marker,meta)
+            args.run_dir=self.root/f"frozen-{version}"
+            args.run_dir.mkdir()
+            with patch("reply_gate.ask",side_effect=AssertionError("The owner's existing round was read again.")):
+                self.assertEqual(run(args),0)
+            self.assertEqual((args.run_dir/"ledger-0.json").read_bytes(),frozen)
+        meta["ownershipPolicy"]="older policy"
+        save(marker,meta)
+        args.run_dir=self.root/"updated-policy"
+        args.run_dir.mkdir()
+        with patch("reply_gate.ask",side_effect=[(ordinary,{}),(history,{})]) as asked:
+            self.assertEqual(run(args),0)
+            self.assertEqual(asked.call_count,2)
+
     def test_gap_even_with_a_matching_heading(self):
         self.rows[0].update(status="gap", reason="The cited sentence does not establish who may enter.")
         self.held("gap")
