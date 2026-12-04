@@ -14,6 +14,8 @@ The acting agent handles setup. If starting from a GitHub link, check out this p
 
 The checker uses Python 3.11 or later. For deep checking, use the Lean toolchain in `storylanglib/lean-toolchain` and a signed-in Codex CLI for the model calls. From the `storylanglib` directory, build the executable and run the local regression suite. A new off-mode turn with a supplied draft uses Python alone.
 
+On Windows x64, the preview ZIP contains the built executable and matching source. Extract it in a task-private directory and follow `StoryLangLib/START-HERE.md`. This skips the Lean installation and build. [Download the tested Windows package](https://github.com/ismellpillows/skills/releases/download/storylanglib-checked-preview-v1/StoryLangLib-reply-checker.zip)
+
 ```sh
 lake build langlib
 python tools/test_reply_gate.py
