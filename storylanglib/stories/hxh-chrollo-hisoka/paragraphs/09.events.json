@@ -1,0 +1,96 @@
+{
+ "text_sha": "302a067f8f761de3",
+ "world_sha": "ba0ed29acb73af42",
+ "events": [
+  {
+   "e": "adopt hisoka at(hisoka,upper)",
+   "at": 1,
+   "w": "fell",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "move hisoka upper",
+   "at": 1,
+   "w": "fell",
+   "phase": "main",
+   "src": "text"
+  }
+ ],
+ "claims": [
+  {
+   "c": "at hisoka upper",
+   "at": 1,
+   "w": "fell"
+  },
+  {
+   "c": "true hisokaMaimed",
+   "at": 47,
+   "w": "laughed"
+  }
+ ],
+ "judge": [
+  {
+   "at": 19,
+   "kind": "external",
+   "e": "order chrollo",
+   "w": "gave"
+  },
+  {
+   "at": 26,
+   "kind": "speech",
+   "w": "climb"
+  },
+  {
+   "at": 28,
+   "kind": "speech",
+   "w": "find"
+  },
+  {
+   "at": 31,
+   "kind": "speech",
+   "w": "get"
+  },
+  {
+   "at": 35,
+   "kind": "speech",
+   "w": "blow"
+  },
+  {
+   "at": 38,
+   "kind": "external",
+   "e": "move copies upper",
+   "w": "came"
+  },
+  {
+   "at": 47,
+   "kind": "act",
+   "w": "laughed"
+  },
+  {
+   "at": 54,
+   "kind": "act",
+   "w": "wondered"
+  },
+  {
+   "at": 58,
+   "kind": "hypothetical",
+   "w": "where"
+  },
+  {
+   "at": 60,
+   "kind": "hypothetical",
+   "w": "died"
+  }
+ ],
+ "nen": [
+  "move hisoka upper",
+  "move chrollo stands",
+  "openBook chrollo orderStamp",
+  "use chrollo orderStamp c4 left",
+  "charge chrollo c4",
+  "order chrollo c4",
+  "move c4 upper",
+  "detonate c4 c4"
+ ]
+}

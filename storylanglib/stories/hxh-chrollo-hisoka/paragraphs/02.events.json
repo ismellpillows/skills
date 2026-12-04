@@ -1,0 +1,76 @@
+{
+ "text_sha": "1318a5c6dd5f358f",
+ "world_sha": "ba0ed29acb73af42",
+ "events": [
+  {
+   "e": "become !bookOpen",
+   "at": 4,
+   "w": "gone",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "become judgeDead",
+   "at": 31,
+   "w": "threw",
+   "phase": "main",
+   "src": "text"
+  }
+ ],
+ "claims": [
+  {
+   "c": "true judgeDead",
+   "at": 31,
+   "w": "threw"
+  },
+  {
+   "c": "at judge ring",
+   "at": 31,
+   "w": "threw"
+  },
+  {
+   "c": "true !bookOpen",
+   "at": 4,
+   "w": "gone"
+  }
+ ],
+ "judge": [
+  {
+   "at": 4,
+   "kind": "external",
+   "e": "closeBook chrollo",
+   "w": "gone"
+  },
+  {
+   "at": 7,
+   "kind": "external",
+   "e": "use chrollo sunMoon judge left",
+   "w": "laid"
+  },
+  {
+   "at": 27,
+   "kind": "external",
+   "e": "detonate judge judge",
+   "w": "met"
+  },
+  {
+   "at": 41,
+   "kind": "act",
+   "w": "wiped"
+  },
+  {
+   "at": 49,
+   "kind": "speech",
+   "w": "is"
+  }
+ ],
+ "nen": [
+  "bookmark chrollo blackVoice",
+  "openBook chrollo sunMoon",
+  "use chrollo sunMoon judge left",
+  "bookmark chrollo sunMoon",
+  "closeBook chrollo",
+  "use chrollo sunMoon judge right",
+  "detonate judge judge"
+ ]
+}

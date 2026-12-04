@@ -1,0 +1,107 @@
+{
+ "text_sha": "bf8c118c28c13f56",
+ "world_sha": "ba0ed29acb73af42",
+ "events": [
+  {
+   "e": "tell chrollo hisoka usesBoth",
+   "at": 17,
+   "w": "said",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "tell chrollo hisoka sealsStay",
+   "at": 33,
+   "w": "stayed",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "tell chrollo hisoka elderDead",
+   "at": 43,
+   "w": "dead",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "tell chrollo hisoka gfNeedsBoth",
+   "at": 47,
+   "w": "needed",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "notice hisoka needsBoth inferred",
+   "at": 55,
+   "w": "drew",
+   "phase": "main",
+   "src": "text"
+  }
+ ],
+ "claims": [
+  {
+   "c": "knows hisoka usesBoth",
+   "at": 17,
+   "w": "said"
+  },
+  {
+   "c": "falseBelief hisoka needsBoth",
+   "at": 55,
+   "w": "drew"
+  },
+  {
+   "c": "thinks hisoka needsBoth",
+   "at": 66,
+   "w": "had"
+  }
+ ],
+ "judge": [
+  {
+   "at": 1,
+   "kind": "act",
+   "w": "answered"
+  },
+  {
+   "at": 5,
+   "kind": "hypothetical",
+   "w": "had"
+  },
+  {
+   "at": 12,
+   "kind": "content",
+   "lit": "usesBoth",
+   "w": "used"
+  },
+  {
+   "at": 36,
+   "kind": "content",
+   "lit": "sealsStay",
+   "w": "exploded"
+  },
+  {
+   "at": 53,
+   "kind": "act",
+   "w": "listened"
+  },
+  {
+   "at": 61,
+   "kind": "content",
+   "lit": "needsBoth",
+   "w": "set"
+  },
+  {
+   "at": 68,
+   "kind": "content",
+   "lit": "needsBoth",
+   "w": "put"
+  }
+ ],
+ "nen": [
+  "tell chrollo hisoka usesBothHands(sunMoon)",
+  "tell chrollo hisoka needsBothHands(galleryFake)",
+  "tell chrollo hisoka can(chrollo,convertHands)",
+  "tell chrollo hisoka can(chrollo,orderStamp)",
+  "tell chrollo hisoka can(chrollo,galleryFake)",
+  "notice hisoka needsBothHands(sunMoon) inferred"
+ ]
+}

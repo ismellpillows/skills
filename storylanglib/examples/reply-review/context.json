@@ -1,0 +1,14 @@
+{
+  "messages": [
+    {
+      "id": "owner-1",
+      "role": "user",
+      "text": "We will use one shared calendar. Explain who can see appointment titles with each visibility setting. I want to choose the setting after I understand that."
+    },
+    {
+      "id": "calendar-settings",
+      "role": "record",
+      "text": "With availability-only sharing, invited staff see occupied times and no appointment titles. With details sharing, invited staff see times and titles. External guests have no calendar access under either setting."
+    }
+  ]
+}

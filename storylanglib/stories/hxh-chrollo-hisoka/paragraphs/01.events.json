@@ -1,0 +1,89 @@
+{
+ "text_sha": "04308be97ddbcbc4",
+ "world_sha": "ba0ed29acb73af42",
+ "events": [
+  {
+   "e": "become fightOn",
+   "at": 9,
+   "w": "began",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "become bookOpen",
+   "at": 12,
+   "w": "opened",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "adopt chrollo judgeHeld",
+   "at": 52,
+   "w": "hide",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "make chrollo judgeHeld",
+   "at": 20,
+   "w": "drove",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "notice hisoka chrolloShield inferred",
+   "at": 44,
+   "w": "saw",
+   "phase": "main",
+   "src": "text"
+  }
+ ],
+ "claims": [
+  {
+   "c": "knows hisoka judgeHeld",
+   "at": 33,
+   "w": "turned"
+  }
+ ],
+ "judge": [
+  {
+   "at": 2,
+   "kind": "act",
+   "w": "dropped"
+  },
+  {
+   "at": 12,
+   "kind": "external",
+   "e": "openBook chrollo blackVoice",
+   "w": "opened"
+  },
+  {
+   "at": 20,
+   "kind": "external",
+   "e": "use chrollo blackVoice judge left",
+   "w": "drove"
+  },
+  {
+   "at": 41,
+   "kind": "act",
+   "w": "smiled"
+  },
+  {
+   "at": 52,
+   "kind": "content",
+   "lit": "chrolloShield",
+   "w": "hide"
+  },
+  {
+   "at": 57,
+   "kind": "content",
+   "lit": "chrolloShield",
+   "w": "wait"
+  }
+ ],
+ "nen": [
+  "openBook chrollo blackVoice",
+  "use chrollo blackVoice judge left",
+  "order chrollo judge"
+ ]
+}

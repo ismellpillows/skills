@@ -1,0 +1,116 @@
+{
+ "text_sha": "5900ac6e336088a6",
+ "world_sha": "ba0ed29acb73af42",
+ "events": [
+  {
+   "e": "become bookOpen",
+   "at": 20,
+   "w": "left",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "become !bookOpen",
+   "at": 32,
+   "w": "shut",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "adopt chrollo chrolloHidden",
+   "at": 44,
+   "w": "hide",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "adopt chrollo at(chrollo,stands)",
+   "at": 44,
+   "w": "hide",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "move chrollo stands",
+   "at": 39,
+   "w": "slipped",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "make chrollo chrolloHidden",
+   "at": 39,
+   "w": "slipped",
+   "phase": "main",
+   "src": "text"
+  },
+  {
+   "e": "notice hisoka !at(chrollo,ring) seen",
+   "at": 9,
+   "w": "there",
+   "phase": "main",
+   "src": "text"
+  }
+ ],
+ "claims": [
+  {
+   "c": "thinks hisoka !at(chrollo,ring)",
+   "at": 9,
+   "w": "there"
+  },
+  {
+   "c": "true chrolloHidden",
+   "at": 39,
+   "w": "slipped"
+  },
+  {
+   "c": "true bookOpen",
+   "at": 20,
+   "w": "left"
+  }
+ ],
+ "judge": [
+  {
+   "at": 1,
+   "kind": "act",
+   "w": "closed"
+  },
+  {
+   "at": 20,
+   "kind": "external",
+   "e": "openBook chrollo convertHands",
+   "w": "left"
+  },
+  {
+   "at": 25,
+   "kind": "external",
+   "e": "use chrollo convertHands fan left",
+   "w": "taken"
+  },
+  {
+   "at": 32,
+   "kind": "external",
+   "e": "bookmark chrollo convertHands; closeBook chrollo",
+   "w": "shut"
+  },
+  {
+   "at": 44,
+   "kind": "goal",
+   "lit": "chrolloHidden",
+   "w": "hide"
+  },
+  {
+   "at": 47,
+   "kind": "act",
+   "w": "looked"
+  }
+ ],
+ "nen": [
+  "openBook chrollo convertHands",
+  "move chrollo stands",
+  "use chrollo convertHands fan left",
+  "bookmark chrollo convertHands",
+  "closeBook chrollo",
+  "hide chrollo"
+ ]
+}
